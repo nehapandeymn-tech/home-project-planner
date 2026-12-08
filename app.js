@@ -74,7 +74,7 @@
     const tl = p.steps.map((s, i) => { const left = t.days ? dayCursor / t.days * 100 : 0, w = t.days ? (+s.days || 0) / t.days * 100 : 0; const from = dayCursor + 1; dayCursor += (+s.days || 0);
       return `<div class="tl"><div>${i + 1}. ${esc(s.name)}</div><div class="lane"><div class="seg ${s.status}" style="left:${left}%;width:${w}%"></div></div><div class="d">${+s.days ? `Day ${from}${dayCursor > from ? '–' + dayCursor : ''}` : '—'}</div></div>`; }).join('');
 
-    $('#app').innerHTML = `
+    const html = `
     <section class="hero">
       ${E() ? `<input class="title" data-path="name" value="${esc(p.name)}" aria-label="Project name">` : `<h1>${esc(p.name)}</h1>`}
       <div class="metas">
@@ -92,7 +92,7 @@
       <div class="kpi"><div class="l">Paid so far</div><div class="v">${inr.format(t.paid)}</div><div class="d">${inr.format(Math.max(0, t.total - t.paid))} still to pay</div></div>
       <div class="kpi"><div class="l">Duration</div><div class="v">${num.format(t.days)} days</div><div class="d">${p.steps.length} steps, one after another</div></div>
     </section>
-
+    <!--split-->
     <section class="card">
       <h2>Where the money goes</h2>
       <p class="muted">Every rupee in the budget, split three ways.</p>
@@ -129,8 +129,15 @@
       <p class="muted">Steps run one after another. ${num.format(t.days)} working days in all.</p>
       <div class="timeline">${tl}</div>
     </section>`;
+    const [top, rest] = html.split('<!--split-->');
+    $('#appTop').innerHTML = top; $('#appRest').innerHTML = rest;
     save();
+    document.dispatchEvent(new CustomEvent('hpp:project'));
   }
+  window.HPP = {
+    current: () => Object.assign({ id: state.current }, proj()),
+    saveViz: v => { proj().viz = JSON.parse(JSON.stringify(v)); save(); }
+  };
 
   function stepHtml(s, i) {
     const who = s.people.map(q => `${+q.count > 1 ? q.count + ' × ' : ''}${q.role}`).join(', ') || 'No one assigned';

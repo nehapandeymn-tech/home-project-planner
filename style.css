@@ -143,3 +143,32 @@ body.client .edit-only { display: none !important; }
   details.step > .sbody { display: grid !important; }
   .kpi.main { background: #fff; color: #000; border: 2px solid #000; } .kpi.main .l, .kpi.main .d { color: #333; }
 }
+
+/* layout wrappers and the 3D preview */
+.flow { display: contents; }
+.viz .small { font-size: 13px; margin: 12px 0 0; }
+.vbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.vbar .grow { flex: 1; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; padding: 3px; gap: 2px; }
+.seg button { background: transparent; border: none; color: var(--sub); font-weight: 500; padding: 6px 12px; border-radius: 6px; }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.vstage { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #e9e6df; aspect-ratio: 16 / 9; touch-action: none; }
+.vstage canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.vstage canvas:active { cursor: grabbing; }
+.vsplit { position: absolute; top: 0; bottom: 0; width: 28px; margin-left: -14px; cursor: ew-resize; display: grid; place-items: center; touch-action: none; }
+.vsplit::before { content: ""; position: absolute; top: 0; bottom: 0; left: 13px; width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.vsplit i { position: relative; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.vsplit i::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; color: #333; font-style: normal; font-size: 13px; font-weight: 700; }
+.vtag { position: absolute; top: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(20,20,20,.7); color: #fff; font-size: 12px; font-weight: 600; pointer-events: none; }
+.vtag.b { left: 10px; } .vtag.a { right: 10px; }
+.vfail { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #444; }
+.vctl { display: flex; gap: 18px 28px; flex-wrap: wrap; margin-top: 14px; align-items: flex-end; }
+.vg { display: grid; gap: 6px; }
+.vg > span { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--sub); font-weight: 600; }
+.sws { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw { width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--c); border: 1px solid var(--line); color: var(--sub); font-weight: 400; }
+.sw.on { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dims { display: flex; gap: 10px; flex-wrap: wrap; color: var(--sub); font-size: 14px; }
+.dims label { display: flex; gap: 6px; align-items: center; }
+@media (max-width: 600px) { .vstage { aspect-ratio: 4 / 3; } }
+@media print { .vbar, .vctl, .vsplit { display: none !important; } }

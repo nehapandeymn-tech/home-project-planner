@@ -6,6 +6,7 @@
 <title>Home project planner</title>
 <meta name="description" content="Plan a household project step by step: who does what, what it costs, and where the budget goes.">
 <link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header class="top">
@@ -21,7 +22,11 @@
   </div>
 </header>
 
-<main id="app"></main>
+<main>
+  <div id="appTop" class="flow"></div>
+  <section id="viz" class="card viz"></section>
+  <div id="appRest" class="flow"></div>
+</main>
 
 <dialog id="tplDialog">
   <form method="dialog">
@@ -39,5 +44,6 @@
 
 <script src="data.js"></script>
 <script src="app.js"></script>
+<script type="module" src="viz.js"></script>
 </body>
 </html>
