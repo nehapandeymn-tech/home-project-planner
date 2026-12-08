@@ -134,7 +134,7 @@ function bathroom(after, W, D, H, o) {
   box(g, 0.38, 0.4, 0.55, white, W / 2 - 0.4, 0, zb + 0.42); box(g, 0.4, 0.38, 0.18, white, W / 2 - 0.4, 0.4, zb + 0.1); box(g, 0.4, 0.03, 0.45, white, W / 2 - 0.4, 0.4, zb + 0.44);
   // basin and mirror on the left wall
   box(g, 0.42, 0.14, 0.5, white, xl + 0.23, 0.74, 0.35);
-  if (after) { box(g, 0.4, 0.55, 0.48, mat('#6e4b33'), xl + 0.22, 0.18, 0.35); box(g, 0.02, 0.7, 0.5, mat('#cfe1e8', { metalness: 0.9, roughness: 0.05 }), xl + 0.02, 1.15, 0.35); }
+  if (after) { box(g, 0.4, 0.55, 0.48, mat('#6e4b33'), xl + 0.22, 0.18, 0.35); box(g, 0.02, 0.7, 0.5, mat('#dcecf2', { emissive: '#b9d6e2', emissiveIntensity: 0.5, roughness: 0.1 }), xl + 0.02, 1.15, 0.35); }
   else box(g, 0.04, 0.74, 0.04, '#8c8c86', xl + 0.2, 0, 0.35);
   // shower corner
   const steel = mat('#b9bdc2', { metalness: 0.7, roughness: 0.3 });
@@ -151,8 +151,9 @@ const BUILD = { living, kitchen, bathroom };
 
 // ---------- scene plumbing
 function lights(s) {
-  s.add(new THREE.HemisphereLight('#ffffff', '#8a8578', 1.1));
-  const d = new THREE.DirectionalLight('#fff4e0', 1.6); d.position.set(3.5, 6, 5); d.castShadow = true; d.shadow.mapSize.set(1024, 1024);
+  s.add(new THREE.AmbientLight('#ffffff', 1.1));
+  s.add(new THREE.HemisphereLight('#ffffff', '#b5b0a4', 1.3));
+  const d = new THREE.DirectionalLight('#fff4e0', 1.5); d.position.set(3.5, 6, 5); d.castShadow = true; d.shadow.mapSize.set(1024, 1024);
   Object.assign(d.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 }); d.shadow.bias = -0.0005; s.add(d);
 }
 function rebuild() {
@@ -227,7 +228,7 @@ try {
   const canvas = $('canvas');
   renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.setClearColor('#e9e6df'); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.setClearColor('#e9e6df'); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.NoToneMapping;
   camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 60);
   controls = new OrbitControls(camera, canvas); controls.enablePan = false; controls.maxPolarAngle = Math.PI / 2.05; controls.addEventListener('change', () => { needs = true; });
   sceneB = new THREE.Scene(); sceneA = new THREE.Scene();
