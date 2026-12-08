@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home project planner</title>
+<meta name="description" content="Plan a household project step by step: who does what, what it costs, and where the budget goes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">Home project planner</div>
+  <div class="tools">
+    <label class="pick">Project
+      <select id="projectPick"></select>
+    </label>
+    <button id="newBtn" class="ghost edit-only">New from template</button>
+    <button id="viewBtn" class="ghost"></button>
+    <button id="csvBtn" class="ghost">Export CSV</button>
+    <button id="printBtn" class="ghost">Print</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<dialog id="tplDialog">
+  <form method="dialog">
+    <h3>Start a new project</h3>
+    <p class="muted">Pick a starting point. Every step, person and price can be changed afterwards.</p>
+    <div id="tplList" class="tpl-list"></div>
+    <div class="row end"><button value="cancel" class="ghost">Cancel</button></div>
+  </form>
+</dialog>
+
+<footer class="foot">
+  Prices are sample estimates to start from, not quotes. Change any number and the totals update. Your changes are saved in this browser only.
+  <button id="resetBtn" class="link edit-only">Reset this project to the sample</button>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
